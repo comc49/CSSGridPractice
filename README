@@ -1,0 +1,30 @@
+Patterns that build skill
+1. Ask for a spec, write the CSS yourself. Tell Claude the layout you want and have it generate only the HTML and a description of the visual result — no CSS. Then write the CSS yourself, run it, and ask Claude to compare your output against the spec.
+
+"Create an HTML file for a pricing table with three tiers — Starter, Pro, Enterprise. Each tier has a name, price, feature list of varying length, and a CTA. Don't write any CSS. Then describe what the finished layout should look like, including which elements should align across cards."
+
+You write the grid. When stuck, you have something to compare against.
+2. Have Claude review your CSS, not write it. After you've made an attempt, ask Claude to critique:
+
+"Here's my pricing table CSS. Tell me what's wrong, what I could simplify, and where I'm using grid in a non-idiomatic way. Don't rewrite it — just tell me what to change."
+
+The instruction "don't rewrite it" matters. Otherwise Claude will hand you a finished solution and the lesson evaporates.
+3. Ask for variations on a layout you've built. Once your photo gallery works, ask:
+
+"Modify this so that one image is featured at 2×2 and the rest fill in around it using grid-auto-flow: dense. Show me the diff."
+
+Reading a diff is often more educational than reading a full file because it isolates the change.
+4. Have Claude generate broken CSS for you to debug. This is underrated:
+
+"Write CSS for a holy grail layout but introduce three subtle bugs — things that beginners commonly get wrong with grid. Don't tell me what they are. I'll find them."
+
+Debugging is where mental models get built. You'll learn grid-column: 1 / -1 vs span 3 faster from one debugging session than from three tutorials.
+5. Ask "why" and "what if" relentlessly. When you write grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)), ask Claude:
+
+"What changes if I switch auto-fill to auto-fit here? Show me both rendered at 700px and at 1400px wide."
+
+Or:
+
+"Why do I need minmax? What happens if I just write repeat(auto-fill, 200px)?"
+
+Claude can reason through the layout algorithm and walk you through what each change does.
